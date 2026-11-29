@@ -150,6 +150,7 @@ export const UI = {
     openProject: 'See more',
     viewCode: 'Source',
     viewDemo: 'Live demo',
+    watchVideo: 'Watch the video',
     toSoftware: 'Web dashboard',
     toHardware: 'Hardware node',
     close: 'Close',
@@ -283,6 +284,7 @@ export const UI = {
     openProject: 'Ver más',
     viewCode: 'Código',
     viewDemo: 'Ver en vivo',
+    watchVideo: 'Ver el video',
     toSoftware: 'Tablero web',
     toHardware: 'Nodo de hardware',
     close: 'Cerrar',
@@ -538,7 +540,7 @@ export const LANGUAGES = [
  * Proyectos de hardware y embebidos, en el orden en que se muestran (define los códigos HW-0X).
  * Orden (25 sep 2026): primero lo más fuerte para una práctica de hardware y con mejor material visual, y al
  * final la tarjeta «Próximamente» de la tesis (el FIR sobre un PIC se quitó el 26 sep 2026). El control de carga
- * EVSE entró tercero el 19 oct 2026, en proceso.
+ * EVSE entró tercero el 19 oct 2026 (en proceso hasta el 27 nov, cuando la Rev 1.0 ya funcionaba).
  *
  * `media` = carrusel de la tarjeta y bitácora del modal, en orden: videos primero, luego fotos de la más
  *   llamativa a la menos. Archivos en public/media/projects/<id>/ (ver README y scripts/media.py):
@@ -551,6 +553,7 @@ export const LANGUAGES = [
  * `soon: true` = tarjeta «Próximamente»: `name`, `tagline` y, si tiene `media`, su carrusel (sin medios, la
  *   fachada dibujada). Sin specs ni modal, y no cuenta en HARDWARE_COUNT.
  * `wip: true` = proyecto en proceso: la tarjeta y el modal llevan la etiqueta «En proceso».
+ * `video` = id de un video de YouTube: la tarjeta y el modal muestran «Ver el video» con el logo de YouTube.
  * `specs[].v` en null = pendiente (se ve como hueco). `v` puede ser texto o { en, es }.
  * `software` = id del proyecto de SOFTWARE enlazado.
  */
@@ -654,34 +657,64 @@ export const HARDWARE = [
       ],
     },
   },
-  // En proceso (19 oct 2026, pedido de Nicolás). Desde el 22 oct la PCB está ruteada y verificada (F8) y va el pedido
-  // a PCBWay (F9). Mientras llegan los videos y fotos de la placa midiendo en campo, el carrusel muestra un video de
-  // las 6 hojas del esquemático (PROYECTO_F7.pdf con `media.py slides`), el render 3D y el layout 2D de Altium, y
-  // cortes del esquemático. La cara de abajo nunca se muestra (tiene el QR); en el layout 2D el QR va desenfocado.
-  // ⚠ VERIFICAR — si es individual y la materia (la ruta del proyecto dice «Hardware en IoT»).
+  // Actualizado el 27 nov 2026 con lo último del repo control-carga-evse (F10). La Rev 1.0 llegó de JLCPCB, pasó las
+  // pruebas por etapas, está en la red a través de un transformador de aislamiento y habla con la app en Firebase.
+  // Falta calibrar el medidor (S7), así que la app todavía lee la tensión alta. Por eso ya no lleva `wip`, pero el
+  // estado lo dice. Carrusel (pedido de Nicolás): primero sus 4 fotos, luego el render 3D y el layout 2D, y al final
+  // el video rápido del esquemático. La cara de abajo nunca se muestra (tiene el QR). En el layout 2D el QR va
+  // desenfocado. Proyecto individual de la materia «Hardware en IoT» (su nombre es el único en la serigrafía y en
+  // el informe). El detalle técnico vive en el repo; aquí va lo justo.
   {
     id: 'evse',
-    wip: true,
     name: { en: 'IoT charge controller for an electric car', es: 'Control de carga IoT para carro eléctrico' },
     year: '2026',
     repo: 'https://github.com/NicoGomez4262/control-carga-evse',
     demo: null,
-    team: null, // ⚠ PENDIENTE — ¿individual o en equipo?
+    video: '911OGRqqaCk',
+    team: null,
+    course: { en: 'IoT Hardware · course project', es: 'Hardware en IoT · proyecto del curso' },
     media: [
       {
-        type: 'video',
-        src: 'schematic',
+        type: 'image',
+        src: 'board',
+        caption: {
+          en: 'Rev 1.0 as it came from JLCPCB. The mains zone is on the left and the ESP32-S3 with the low-voltage side on the right',
+          es: 'La Rev 1.0 tal como llegó de JLCPCB. A la izquierda la zona de red y a la derecha la ESP32-S3 con el lado de baja tensión',
+        },
+      },
+      {
+        type: 'image',
+        src: 'bench',
+        caption: {
+          en: 'On the mains through an isolation transformer, metering a light bulb',
+          es: 'En la red a través de un transformador de aislamiento, midiendo un bombillo',
+        },
+      },
+      {
+        type: 'image',
+        src: 'app',
         fit: 'contain',
-        bg: 'light',
-        caption: { en: 'The six sheets of the schematic in Altium, one after another', es: 'Las seis hojas del esquemático en Altium, una tras otra' },
+        caption: {
+          en: 'The app on a phone, with the charge circuit, temperatures and the power gauge. Voltage still reads high because the meter is not calibrated yet',
+          es: 'La app en el celular, con el circuito de carga, las temperaturas y el medidor de potencia. La tensión aún se lee alta porque falta calibrar el medidor',
+        },
+      },
+      {
+        type: 'image',
+        src: 'system',
+        fit: 'contain',
+        caption: {
+          en: 'The whole system with the temperature probe, the stop button and the dashboard on the laptop',
+          es: 'El sistema completo, con la sonda de temperatura, el botón de parada y el tablero en el computador',
+        },
       },
       {
         type: 'image',
         src: 'render',
         fit: 'contain',
         caption: {
-          en: '3D render of the routed board. The mains zone on the left is kept apart from the ESP32-S3 and the low-voltage side',
-          es: 'Render 3D de la placa ruteada. La zona de red a la izquierda queda separada de la ESP32-S3 y del lado de baja tensión',
+          en: '3D render in Altium before fabrication. The mains zone on the left is kept apart from the ESP32-S3 and the low-voltage side',
+          es: 'Render 3D en Altium antes de fabricarla. La zona de red a la izquierda queda separada de la ESP32-S3 y del lado de baja tensión',
         },
       },
       {
@@ -694,70 +727,46 @@ export const HARDWARE = [
         },
       },
       {
-        type: 'image',
-        src: 'measurement',
+        type: 'video',
+        src: 'schematic',
         fit: 'contain',
         bg: 'light',
-        caption: {
-          en: 'Measurement sheet. The red zone is wired to the mains (HV_AC class) and the green ones carry the analog signals',
-          es: 'Hoja de medición. La zona roja va conectada a la red (clase HV_AC) y las verdes llevan las señales analógicas',
-        },
-      },
-      {
-        type: 'image',
-        src: 'top',
-        fit: 'contain',
-        bg: 'light',
-        caption: { en: 'Top sheet of the hierarchical schematic, with the power, measurement, MCU, sensor and actuation blocks', es: 'Hoja superior del esquemático jerárquico, con los bloques de alimentación, medición, MCU, sensores y actuación' },
-      },
-      {
-        type: 'image',
-        src: 'power',
-        fit: 'contain',
-        bg: 'light',
-        caption: { en: 'Mains input with fuses, a varistor and the isolated Mean Well IRM-20-12, plus a 12 V bench input', es: 'Entrada de red con fusibles, varistor y la fuente aislada Mean Well IRM-20-12, más una entrada de banco de 12 V' },
-      },
-      {
-        type: 'image',
-        src: 'mcu',
-        fit: 'contain',
-        bg: 'light',
-        caption: { en: 'ESP32-S3 with a CH340C USB-UART bridge, two-transistor auto-reset and USB-C with ESD protection', es: 'ESP32-S3 con puente USB-UART CH340C, auto-reset de dos transistores y USB-C con protección ESD' },
+        caption: { en: 'The six sheets of the schematic in Altium, one after another', es: 'Las seis hojas del esquemático en Altium, una tras otra' },
       },
     ],
     specs: [
       { k: 'MCU', v: 'ESP32-S3-WROOM-1 · WiFi' },
-      { k: { en: 'Metering', es: 'Medición' }, v: { en: 'ATM90E26 · V, I, P and energy over SPI', es: 'ATM90E26 · V, I, P y energía por SPI' } },
-      { k: { en: 'Voltage', es: 'Tensión' }, v: { en: 'Divider + AMC3330 isolated amplifier', es: 'Divisor + amplificador aislado AMC3330' } },
-      { k: { en: 'Current', es: 'Corriente' }, v: { en: 'Split-core CT · SCT-013', es: 'CT de núcleo partido · SCT-013' } },
+      { k: { en: 'Metering', es: 'Medición' }, v: { en: 'ATM90E26 · AMC3330 isolated amp · clamp-on CT', es: 'ATM90E26 · amplificador aislado AMC3330 · pinza CT' } },
       { k: { en: 'Mains', es: 'Red' }, v: { en: '120 V L–N or 240 V L1–L2', es: '120 V L–N o 240 V L1–L2' } },
-      { k: { en: 'Isolation', es: 'Aislamiento' }, v: { en: 'Reinforced · creepage ≥ 6.4 mm', es: 'Reforzado · creepage ≥ 6,4 mm' } },
-      { k: { en: 'Actuation', es: 'Actuación' }, v: 'PhotoMOS AQY414EHAX · NC · 5000 Vrms' },
+      { k: { en: 'Isolation', es: 'Aislamiento' }, v: { en: 'Reinforced · 6.7 mm barrier', es: 'Reforzado · barrera de 6,7 mm' } },
+      { k: { en: 'Actuation', es: 'Actuación' }, v: 'PhotoMOS AQY214EHAX · 5000 Vrms' },
       { k: { en: 'Sensors', es: 'Sensores' }, v: 'DS18B20 · AHT20 · DS3231' },
+      { k: 'PCB', v: { en: '130 × 100 mm · 2 layers · JLCPCB', es: '130 × 100 mm · 2 capas · JLCPCB' } },
       { k: 'EDA', v: { en: 'Altium Designer · 6 hierarchical sheets', es: 'Altium Designer · 6 hojas jerárquicas' } },
-      { k: 'PCB', v: { en: '130 × 100 mm · 2 layers · 1.6 mm', es: '130 × 100 mm · 2 capas · 1,6 mm' } },
-      { k: { en: 'Status', es: 'Estado' }, v: { en: 'Board routed · ordering from PCBWay', es: 'Placa ruteada · en pedido a PCBWay' } },
+      { k: 'Firmware', v: 'C++ · PlatformIO · OTA' },
+      { k: 'App', v: 'Firebase · JavaScript' },
+      { k: { en: 'Status', es: 'Estado' }, v: { en: 'Rev 1.0 working · calibration next', es: 'Rev 1.0 funcionando · sigue la calibración' } },
     ],
     en: {
-      tagline: 'A board that lives next to an electric car’s charger. It meters every charge, can stop it from an app and keeps the 120–240 V mains and the 3.3 V electronics apart with reinforced isolation. The board is routed and on its way to fabrication.',
-      problem: 'Charging an electric car at home or in a shared garage leaves open questions, like how much energy went in, what it cost and whether it can be stopped remotely. Answering them means measuring right on the mains, at 120 or 240 V, without any of it reaching the USB port, the sensors or the person who plugs in the car.',
+      tagline: 'A board I designed from scratch that sits next to an electric car’s charger. It meters every charge, pauses or resumes it from an app and keeps the 120–240 V mains away from everything you can touch. The first revision worked without cutting a single trace.',
+      problem: 'A home EV charger does its job but says almost nothing. It won’t tell you how much energy went in or what the charge cost, and it can’t be paused from afar. Adding that means measuring right on the mains, at 120 or 240 V, without any of it reaching the USB port, the sensors or the person who plugs in the car.',
       did: [
-        'Drew the hierarchical schematic in Altium across six sheets (power, measurement, microcontroller, sensors, actuation and the top sheet that ties them together), choosing every part by comparing two or three options against its datasheet and the real stock at Sigma Electrónica and PCBWay.',
-        'Designed voltage sensing with a resistive divider and a TI AMC3330 isolated amplifier, and current sensing with a split-core CT on L1. Both feed an ATM90E26 energy-metering IC that reports to the ESP32-S3 over SPI.',
-        'Left the contactor out. A PhotoMOS (AQY414EHAX, normally closed, 5000 Vrms) opens the charger’s enable terminals, so the board never switches the charging current itself.',
-        'Set the isolation rules at creepage ≥ 6.4 mm and clearance ≥ 5.5 mm. Only three parts cross the barrier, the isolated AC-DC module, the AMC3330 and the PhotoMOS.',
-        'Kept the protections on the board. The ESP32-S3 decides the over-temperature and fault cut-offs without internet, buffers readings in flash when WiFi drops and talks to the app over an outbound TLS connection.',
+        'Designed the board in Altium, from a six-sheet hierarchical schematic to a two-layer 130 × 100 mm PCB that JLCPCB fabricated and assembled.',
+        'Measured voltage through a TI AMC3330 isolated amplifier and current with a clamp-on CT, both into an ATM90E26 metering IC that reports to the ESP32-S3 over SPI. A 6.7 mm copper-free barrier keeps the mains apart.',
+        'Left the contactor out. A PhotoMOS with 5000 Vrms isolation opens the charger’s enable terminals, so the charger itself stops the charge.',
+        'Wrote the firmware in C++. Temperature, emergency-stop and fault cut-offs run on the board with no internet, readings are buffered when WiFi drops and updates arrive over the air in about 70 s.',
+        'Built the web app on Firebase, with live power, energy and cost, history, alarms and a pause button that waits for the board to confirm. Then tested it all on the mains through an isolation transformer.',
       ],
     },
     es: {
-      tagline: 'Una placa que vive junto al cargador de un carro eléctrico. Mide cada carga, puede detenerla desde una app y separa la red de 120–240 V de la electrónica de 3,3 V con aislamiento reforzado. La placa ya está ruteada y va camino a fabricación.',
-      problem: 'Cargar un carro eléctrico en casa o en un parqueadero compartido deja preguntas abiertas, como cuánta energía entró, cuánto costó y si se puede detener a distancia. Responderlas exige medir directo sobre la red, a 120 o 240 V, sin que nada de eso llegue al puerto USB, a los sensores ni a quien conecta el carro.',
+      tagline: 'Una placa que diseñé desde cero y que se instala junto al cargador de un carro eléctrico. Mide cada carga, la pausa o la reanuda desde una app y mantiene la red de 120–240 V lejos de todo lo que se puede tocar. La primera versión funcionó sin cortar una sola pista.',
+      problem: 'El cargador de pared de un carro eléctrico hace su trabajo pero casi no cuenta nada. No dice cuánta energía entregó ni cuánto costó la carga, y no deja pausarla de lejos. Agregarlo exige medir directo sobre la red, a 120 o 240 V, sin que nada de eso llegue al puerto USB, a los sensores ni a quien conecta el carro.',
       did: [
-        'Dibujé el esquemático jerárquico en Altium, en seis hojas (alimentación, medición, microcontrolador, sensores, actuación y la superior que las une), y elegí cada pieza comparando dos o tres opciones contra su datasheet y el stock real en Sigma Electrónica y PCBWay.',
-        'Diseñé la medición de tensión con un divisor resistivo y un amplificador aislado TI AMC3330, y la de corriente con un CT de núcleo partido en L1. Las dos llegan a un ATM90E26, un integrado de medición de energía que le reporta a la ESP32-S3 por SPI.',
-        'Dejé por fuera el contactor. Un PhotoMOS (AQY414EHAX, normalmente cerrado, 5000 Vrms) abre los bornes de habilitación del cargador, así que la placa nunca conmuta la corriente de carga.',
-        'Fijé las reglas de aislamiento en creepage ≥ 6,4 mm y clearance ≥ 5,5 mm. Solo tres piezas cruzan la barrera, el módulo AC-DC aislado, el AMC3330 y el PhotoMOS.',
-        'Dejé las protecciones en la placa. La ESP32-S3 decide los cortes por temperatura y por falla sin internet, guarda las lecturas en su flash si se cae el WiFi y habla con la app por una conexión TLS saliente.',
+        'Diseñé la placa en Altium, desde un esquemático jerárquico de seis hojas hasta una PCB de dos capas de 130 × 100 mm que JLCPCB fabricó y ensambló.',
+        'Medí la tensión con un amplificador aislado TI AMC3330 y la corriente con una pinza CT. Las dos llegan a un ATM90E26 que le reporta a la ESP32-S3 por SPI, y una barrera de 6,7 mm sin cobre separa la red del resto.',
+        'Dejé por fuera el contactor. Un PhotoMOS con aislamiento de 5000 Vrms abre los bornes de habilitación del cargador, y es el cargador el que detiene la carga.',
+        'Escribí el firmware en C++. Los cortes por temperatura, parada de emergencia y fallas corren en la placa sin internet, las lecturas se guardan si se cae el WiFi y las actualizaciones llegan por OTA en unos 70 s.',
+        'Hice la app web sobre Firebase, con potencia, energía y costo en vivo, historial, alarmas y un botón de pausa que espera la confirmación de la placa. Después probé todo en la red a través de un transformador de aislamiento.',
       ],
     },
   },

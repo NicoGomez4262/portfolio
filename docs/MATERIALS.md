@@ -24,6 +24,8 @@ incoming/
 > VOLLEY-PONG con personas al fondo. Al video del osciloscopio del EEG se le quitó el último segundo (sale una cara).
 > El 23 oct 2026 el video de DreamSnake se rehízo desde YouTube (hUZ8Faycb1c) como MP4 horizontal con audio
 > (`dreamsnake/video.mp4`), así que ya no hace falta el original.
+> El 27 nov 2026 entraron las 4 fotos del EVSE que Nicolás mandó por el chat (placa, banco con red, app y sistema
+> completo) y el video de YouTube (911OGRqqaCk). La materia es «Hardware en IoT» y el proyecto es individual.
 
 **Reglas de entrega**
 
@@ -58,8 +60,8 @@ Para reemplazar una: expórtala de nuevo desde Canva y suéltala en `incoming/cv
 
 ## 2. Fotos y videos de proyectos de hardware
 
-Los 9 proyectos tienen medios en su carrusel. El control de carga EVSE (HW-03, desde el 19 oct 2026) muestra por
-ahora cortes del esquemático. La última tarjeta es la tesis como «Próximamente», con los dos renders del concepto y
+Los 9 proyectos tienen medios en su carrusel. El control de carga EVSE (HW-03) muestra desde el 27 nov 2026 las
+fotos de la placa funcionando, el render 3D, el layout y el video del esquemático, con el video de YouTube enlazado. La última tarjeta es la tesis como «Próximamente», con los dos renders del concepto y
 una línea, a propósito sin más datos.
 
 ### 2.1 PROTEO (HW-01, insignia) — `projects/proteo/` — P0
@@ -76,7 +78,6 @@ Hoy la tarjeta solo tiene el video pitch de YouTube. Falta ver el hardware de ce
 
 | # | Proyecto | Archivo | Entrega | Ruta final | Formato | Tamaño final | Peso final | Qué debe mostrar | Prioridad |
 |---|---|---|---|---|---|---|---|---|---|
-| 2.2.0 | Control de carga EVSE (HW-03) | `pcb.jpg`, `demo.mp4` | `incoming/projects/evse/` | `public/media/projects/evse/pcb.webp`, `demo.mp4` + `demo.webp` | WebP / MP4 sin audio | 1600 px / 1280 px de ancho | < 250 KB / < 2,5 MB | Cuando exista la PCB, la placa ensamblada y un video midiendo una carga real (o en el banco). Mientras tanto se ven cortes del esquemático. También sirve el render 3D o el layout de Altium cuando esté ruteada. | P1 |
 | 2.2.1 | PCB a la medida (HW-02) | `board-<n>.jpg` | `incoming/projects/custom-pcbs/` | `public/media/projects/custom-pcbs/board-<n>.webp` | WebP | lado largo 1600 px | < 250 KB | Las **otras** placas que diseñaste (hoy solo se ve la de matrices LED), con una línea de qué hace cada una. | P1 |
 | 2.2.2 | PCB a la medida (HW-02) | `layout.png` | `incoming/projects/custom-pcbs/` | `public/media/projects/custom-pcbs/layout.webp` | WebP | lado largo 1600 px | < 300 KB | Captura del layout 2D en Altium con las capas visibles (ya están el render 3D y el esquemático). | P2 |
 | 2.2.3 | CORRELACIUM (HW-08) | `demo.mp4` | `incoming/projects/correlacium/` | `public/media/projects/correlacium/demo.mp4` + `demo.webp` | MP4, sin audio | 1280 px de ancho, 5–15 s | < 2,5 MB | Hacer un hechizo con la varita y ver su nombre en la OLED. **Sin caras** (por eso se descartó el video del 21 nov 2024). | P1 |
@@ -148,7 +149,6 @@ está marcado `⚠ PENDIENTE` o `⚠ VERIFICAR`.
 | 5.16 | **Estudiantes por monitoría** (Diseño de Sistemas Basados en Procesadores y Arduino 101), solo si es un número exacto | Experiencia | P2 |
 | 5.17 | **Correo del dominio** (ej. `hola@nicolasgomez.dev`), si lo vas a crear. Vercel no aloja correo: hace falta un proveedor (Google Workspace, Zoho, ImprovMX…) | `PROFILE.email` | P2 |
 | 5.18 | **Tesis (fachada LED interactiva IoT):** cuando quieras mostrarla completa, fotos del panel real, video y datos. Hoy es la tarjeta «Próximamente» del final con los dos renders del concepto y una línea. ¿Se puede mencionar que la propuesta quedó seleccionada en FING FUTURE 2026? | HW-10 | P2 |
-| 5.20 | **Control de carga EVSE:** ¿individual o en equipo? ¿La materia es «Hardware en IoT» (así se llama la carpeta del proyecto)? | HW-03 | P1 |
 | 5.19 | **Nivel de inglés:** ¿se queda «Upper-Intermediate · B2 (Berlitz 2026)» o se agrega el puntaje del EF SET? | Idiomas, CV | P2 |
 
 Resuelto desde la versión anterior de esta lista: las 4 hojas de vida, los medios de los 8 proyectos, el

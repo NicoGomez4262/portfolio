@@ -5,7 +5,14 @@ portafolio. Al terminar su trabajo, cada sesión debe **reescribir este archivo*
 sesión que sigue (mismo formato), hasta que el portafolio se considere completo — en ese punto, la sesión
 lo dice explícitamente en vez de generar un prompt nuevo.
 
-**Última actualización:** 23 oct 2026 (tarde). La hoja de datos técnica ahora tiene pestañas por área con su
+**Última actualización:** 27–29 nov 2026. La tarjeta del control de carga EVSE ya muestra la placa real: carrusel con
+las 4 fotos de Nicolás (placa, banco con red, app y sistema completo), el render 3D, el layout 2D y al final el video
+del esquemático. Textos y specs al día con el repo (Rev 1.0 funcionando, app en Firebase, falta calibrar), sin la
+etiqueta «En proceso», con materia «Hardware en IoT» y un botón «Ver el video» con el logo de YouTube (campo `video`
+de HARDWARE, youtu.be/911OGRqqaCk). Se quitaron los 4 cortes del esquemático. El punto 2f de abajo ya no aplica tal
+cual: solo queda cambiar el estado cuando termine la calibración.
+
+Antes, 23 oct 2026 (tarde). La hoja de datos técnica ahora tiene pestañas por área con su
 cantidad, una vista general con lo esencial de cada área y el detalle en chips (src/components/Skills.jsx). Los
 lenguajes de «Actividad en GitHub» son badges al estilo de shields.io (ui/langs.js). Los controles del carrusel entran
 con un fundido y se deslizan desde su borde. El video de DreamSnake se rehízo desde YouTube como MP4 horizontal con

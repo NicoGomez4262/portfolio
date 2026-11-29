@@ -10,6 +10,7 @@ import { pad2, projectMedia } from './ui/media.js'
 import Lightbox from './ui/Lightbox.jsx'
 import Pending from './ui/Pending.jsx'
 import Icon from './ui/Icon.jsx'
+import { youtubeWatchUrl } from './ui/youtube.js'
 
 const EASE = [0.22, 1, 0.36, 1]
 const code = (i) => `HW-${pad2(i + 1)}`
@@ -32,6 +33,35 @@ function SpecTable({ specs, lang }) {
   )
 }
 
+/** Logo de YouTube a color (rojo con el triángulo blanco), para el enlace al video del proyecto. */
+function YouTubeMark() {
+  return (
+    <svg width="20" height="14" viewBox="0 0 28 20" aria-hidden focusable="false" className="shrink-0">
+      <path
+        fill="#FF0000"
+        d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z"
+      />
+      <path fill="#fff" d="M11.2 14.3 18.5 10l-7.3-4.3v8.6Z" />
+    </svg>
+  )
+}
+
+/** Enlace al video del proyecto en YouTube (`project.video` = id del video), para quien quiera ver más. */
+function VideoLink({ id, t }) {
+  return (
+    <a
+      href={youtubeWatchUrl(id)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${t.watchVideo}, YouTube (${t.newTab})`}
+      className="inline-flex h-11 items-center gap-2.5 rounded-full border border-line px-4 font-mono text-[12px] tracking-wide text-ink transition hover:border-[#FF0000]/60 hover:bg-[#FF0000]/[0.06]"
+    >
+      <YouTubeMark />
+      {t.watchVideo}
+    </a>
+  )
+}
+
 function Links({ project, t, onNavigate }) {
   const base = 'inline-flex h-11 items-center gap-2 rounded-full border px-4 font-mono text-[12px] tracking-wide transition'
   return (
@@ -43,6 +73,7 @@ function Links({ project, t, onNavigate }) {
           <Icon name="arrowUpRight" size={13} />
         </a>
       )}
+      {project.video && <VideoLink id={project.video} t={t} />}
       {project.repo && (
         <a href={project.repo} target="_blank" rel="noopener noreferrer" className={`${base} border-line text-ink-dim hover:border-accent/50 hover:text-accent`}>
           <Icon name="github" size={14} />
@@ -199,7 +230,7 @@ function ProjectCard({ project, index, lang, t, onOpen, onExpand }) {
           <h3 className={`font-semibold text-ink ${star ? 'text-2xl sm:text-[1.75rem] sm:leading-tight' : 'text-xl sm:text-2xl'}`}>{name}</h3>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-dim">{copy.tagline}</p>
 
-          <div className={star ? 'pt-7' : 'mt-auto pt-6'}>
+          <div className={`flex flex-wrap items-center gap-2 ${star ? 'pt-7' : 'mt-auto pt-6'}`}>
             <button
               type="button"
               onClick={(e) => onOpen(project, e.currentTarget)}
@@ -208,6 +239,7 @@ function ProjectCard({ project, index, lang, t, onOpen, onExpand }) {
               {t.openProject}
               <Icon name="arrowRight" size={13} />
             </button>
+            {project.video && <VideoLink id={project.video} t={t} />}
           </div>
         </div>
       </article>
@@ -347,7 +379,7 @@ function ProjectModal({ project, index, lang, t, onClose, onView }) {
             </div>
           )}
 
-          {(project.repo || project.demo || project.software) && (
+          {(project.repo || project.demo || project.video || project.software) && (
             <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-6">
               <Links project={project} t={t} onNavigate={onClose} />
             </div>
