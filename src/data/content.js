@@ -1093,7 +1093,7 @@ export const HARDWARE = [
   // Datos del libro final. Desde el 1 dic 2026 el PDF es el que mandó Nicolás (128 páginas, generado el 30 nov a las 21:19).
   // Tesis en pareja con Juan Esteban Montagut Velásquez. El libro se sirve desde public/assets/thesis/ (copia con
   // las imágenes recomprimidas a 180 ppp, 6,1 MB en vez de 10,4 MB) porque el repo es privado y su enlace da 404.
-  // Los medios: video del Tetris jugado desde el celular, el panel con la vista de Navidad (Figura 36 del libro),
+  // Los medios: video del Tetris jugado desde el celular, el panel con la vista de Navidad (Figura 15 del libro),
   // el panel apagado, la vista del Tetris en el quiosco (captura del repo, 3 nov 2026) y al final los dos renders del
   // concepto. La foto de los gabinetes por detrás se quitó el 30 nov por pedido de Nicolás. `slides` = la expo en Canva.
   // En el video sale «Juan» como jugador (es el coautor) y ninguna cara.
