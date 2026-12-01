@@ -26,6 +26,8 @@ incoming/
 > (`dreamsnake/video.mp4`), así que ya no hace falta el original.
 > El 27 nov 2026 entraron las 4 fotos del EVSE que Nicolás mandó por el chat (placa, banco con red, app y sistema
 > completo) y el video de YouTube (911OGRqqaCk). La materia es «Hardware en IoT» y el proyecto es individual.
+> El 30 nov 2026 entraron el video y las dos fotos del panel de la tesis que Nicolás mandó por el chat (copias en
+> `incoming/projects/thesis/`), la foto de los gabinetes por detrás y el libro final, ambos sacados del repo de la tesis.
 
 **Reglas de entrega**
 
@@ -60,9 +62,10 @@ Para reemplazar una: expórtala de nuevo desde Canva y suéltala en `incoming/cv
 
 ## 2. Fotos y videos de proyectos de hardware
 
-Los 9 proyectos tienen medios en su carrusel. El control de carga EVSE (HW-03) muestra desde el 27 nov 2026 las
-fotos de la placa funcionando, el render 3D, el layout y el video del esquemático, con el video de YouTube enlazado. La última tarjeta es la tesis como «Próximamente», con los dos renders del concepto y
-una línea, a propósito sin más datos.
+Los 10 proyectos tienen medios en su carrusel. El control de carga EVSE (HW-03) muestra desde el 27 nov 2026 las
+fotos de la placa funcionando, el render 3D, el layout y el video del esquemático, con el video de YouTube enlazado.
+Desde el 30 nov 2026 la tesis (HW-10) es una tarjeta completa con el video del Tetris en el panel, dos fotos del
+prototipo final, los gabinetes por detrás y los renders del concepto, más la app en vivo y el libro en PDF.
 
 ### 2.1 PROTEO (HW-01, insignia) — `projects/proteo/` — P0
 
@@ -148,7 +151,7 @@ está marcado `⚠ PENDIENTE` o `⚠ VERIFICAR`.
 | 5.15 | **Serigrafía de la PCB de matrices LED:** ¿se deja visible la frase «Shit happens, but light up the world one bit at a time» en las fotos del sitio? | HW-02 | P2 |
 | 5.16 | **Estudiantes por monitoría** (Diseño de Sistemas Basados en Procesadores y Arduino 101), solo si es un número exacto | Experiencia | P2 |
 | 5.17 | **Correo del dominio** (ej. `hola@nicolasgomez.dev`), si lo vas a crear. Vercel no aloja correo: hace falta un proveedor (Google Workspace, Zoho, ImprovMX…) | `PROFILE.email` | P2 |
-| 5.18 | **Tesis (fachada LED interactiva IoT):** cuando quieras mostrarla completa, fotos del panel real, video y datos. Hoy es la tarjeta «Próximamente» del final con los dos renders del concepto y una línea. ¿Se puede mencionar que la propuesta quedó seleccionada en FING FUTURE 2026? | HW-10 | P2 |
+| 5.18 | **Tesis (fachada LED interactiva IoT):** el repo de la tesis sigue privado, así que no lleva botón de código (el libro se sirve desde el sitio). Cuando sea público, se agrega `repo`. ¿Se puede mencionar que la propuesta quedó seleccionada en FING FUTURE 2026? Un video más largo del panel (Píxel Colectivo o Momento Especial) también serviría | HW-10 | P2 |
 | 5.19 | **Nivel de inglés:** ¿se queda «Upper-Intermediate · B2 (Berlitz 2026)» o se agrega el puntaje del EF SET? | Idiomas, CV | P2 |
 
 Resuelto desde la versión anterior de esta lista: las 4 hojas de vida, los medios de los 8 proyectos, el

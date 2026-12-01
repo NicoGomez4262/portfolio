@@ -5,7 +5,15 @@ portafolio. Al terminar su trabajo, cada sesión debe **reescribir este archivo*
 sesión que sigue (mismo formato), hasta que el portafolio se considere completo — en ese punto, la sesión
 lo dice explícitamente en vez de generar un prompt nuevo.
 
-**Última actualización:** 27–29 nov 2026. La tarjeta del control de carga EVSE ya muestra la placa real: carrusel con
+**Última actualización:** 30 nov 2026. La tesis (HW-10) dejó de ser «Próximamente». Ahora es una tarjeta completa a
+ancho completo (`wide: true`) con el video del Tetris jugado desde el celular, dos fotos del prototipo final, los
+gabinetes por detrás y los dos renders del concepto, más modal con specs y «Qué construimos» (con Juan Esteban
+Montagut Velásquez), el botón «Ver en vivo» (fachada-led.vercel.app) y «Leer la tesis», que abre el libro final en PDF
+servido desde public/assets/thesis/ (recomprimido a 7,7 MB). El repo de la tesis sigue privado, así que no lleva
+botón de código: cuando sea público, se agrega `repo`. Las tarjetas ahora muestran también «Ver en vivo» cuando el
+proyecto tiene `demo` (PROTEO y la tesis).
+
+Antes, 27–29 nov 2026. La tarjeta del control de carga EVSE ya muestra la placa real: carrusel con
 las 4 fotos de Nicolás (placa, banco con red, app y sistema completo), el render 3D, el layout 2D y al final el video
 del esquemático. Textos y specs al día con el repo (Rev 1.0 funcionando, app en Firebase, falta calibrar), sin la
 etiqueta «En proceso», con materia «Hardware en IoT» y un botón «Ver el video» con el logo de YouTube (campo `video`
@@ -45,12 +53,13 @@ publicadas, así que los botones de CV abren el selector (si un idioma quedara c
 descargaría directo; lógica en src/components/ui/cv.js). El orden de las secciones es Perfil → Experiencia →
 Hardware → Skills → [Lab] → Software → GitHub → Formación → Contacto y lo define ORDER en
 src/components/ui/sections.js (de ahí salen la página, la nav y el menú móvil). La última tarjeta de hardware
-es mi tesis (fachada LED interactiva IoT) como «Próximamente», a propósito sin detalles; el FIR se quitó.
+es mi tesis (fachada LED interactiva IoT), completa desde el 30 nov 2026 con el prototipo final, la app y el
+libro; el FIR se quitó.
 La vista previa al compartir el enlace no dice «intern» (TITLE y DESCRIPTION en vite.config.js, SHARE en
 content.js y public/og.png). Desde el 19 oct 2026 hay un proyecto en proceso, el control de carga EVSE (HW-03,
 `wip: true`, repo NicoGomez4262/control-carga-evse), que muestra cortes del esquemático de Altium hasta que exista
-la PCB. La tesis (HW-10, `soon: true`) va a ancho completo con dos renders del concepto y una línea corta, sin
-modal. Software tiene el anonimizador de caras (repo face-anonymizer-video) y se titula «Software, too» /
+la PCB. La tesis (HW-10, `wide: true`) va a ancho completo con el prototipo final, modal, la app en vivo y el libro
+en PDF (`book`); su repo es privado y no se enlaza hasta que sea público. Software tiene el anonimizador de caras (repo face-anonymizer-video) y se titula «Software, too» /
 «También software». Los textos que no son de un proyecto ni de presentación van en tono impersonal («hablan
 directo con el hardware», no «con mi hardware»). Los textos se escriben como los escribiría una persona: casi sin «:» ni «;», sin
 rayas largas en la prosa y sin relleno (ver «Cómo se escribe» en el README).

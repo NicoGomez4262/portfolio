@@ -62,17 +62,45 @@ function VideoLink({ id, t }) {
   )
 }
 
+/** Enlace al documento del proyecto (`project.book`, un PDF), que abre en otra pestaña. */
+function BookLink({ href, t }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${t.readBook}, PDF (${t.newTab})`}
+      className="inline-flex h-11 items-center gap-2.5 rounded-full border border-line px-4 font-mono text-[12px] tracking-wide text-ink transition hover:border-copper/60 hover:text-copper"
+    >
+      <Icon name="book" size={14} className="text-copper" />
+      {t.readBook}
+      <span aria-hidden className="text-[10px] tracking-[0.14em] text-ink-faint">PDF</span>
+    </a>
+  )
+}
+
+/** Enlace a la app o el sitio en vivo del proyecto (`project.demo`). */
+function DemoLink({ href, t }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex h-11 items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 font-mono text-[12px] tracking-wide text-accent transition hover:bg-accent/20"
+    >
+      <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+      {t.viewDemo}
+      <Icon name="arrowUpRight" size={13} />
+    </a>
+  )
+}
+
 function Links({ project, t, onNavigate }) {
   const base = 'inline-flex h-11 items-center gap-2 rounded-full border px-4 font-mono text-[12px] tracking-wide transition'
   return (
     <>
-      {project.demo && (
-        <a href={project.demo} target="_blank" rel="noopener noreferrer" className={`${base} border-accent/40 bg-accent/10 text-accent hover:bg-accent/20`}>
-          <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-          {t.viewDemo}
-          <Icon name="arrowUpRight" size={13} />
-        </a>
-      )}
+      {project.demo && <DemoLink href={project.demo} t={t} />}
+      {project.book && <BookLink href={project.book} t={t} />}
       {project.video && <VideoLink id={project.video} t={t} />}
       {project.repo && (
         <a href={project.repo} target="_blank" rel="noopener noreferrer" className={`${base} border-line text-ink-dim hover:border-accent/50 hover:text-accent`}>
@@ -193,18 +221,20 @@ function SoonCard({ project, index, lang, t, onExpand }) {
 function ProjectCard({ project, index, lang, t, onOpen, onExpand }) {
   const copy = project[lang]
   const star = project.star
+  // La insignia y las tarjetas `wide` (la tesis) ocupan el ancho completo, con el medio a la izquierda en lg.
+  const wide = star || project.wide
   const name = tx(project.name, lang)
   const items = MEDIA[project.id]
   const visual = items.length > 0 || project.chain
 
   return (
-    <Reveal className={star ? 'md:col-span-2' : ''} delay={star ? 0 : (index % 2) * 0.06}>
+    <Reveal className={wide ? 'md:col-span-2' : ''} delay={wide ? 0 : (index % 2) * 0.06}>
       <article
         id={`hw-${project.id}`}
-        className={`xlink card card-hover flex h-full scroll-mt-24 flex-col overflow-hidden ${star ? 'lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : ''}`}
+        className={`xlink card card-hover flex h-full scroll-mt-24 flex-col overflow-hidden ${wide ? 'lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : ''}`}
       >
         {visual && (
-          <div className={`border-line ${star ? 'border-b lg:border-r lg:border-b-0' : 'border-b'}`}>
+          <div className={`border-line ${wide ? 'border-b lg:border-r lg:border-b-0' : 'border-b'}`}>
             {items.length > 0 ? (
               <MediaCarousel items={items} label={name} lang={lang} t={t} eager={star} onExpand={(v) => onExpand(project, v)} />
             ) : (
@@ -213,7 +243,7 @@ function ProjectCard({ project, index, lang, t, onOpen, onExpand }) {
           </div>
         )}
 
-        <div className={`flex flex-1 flex-col p-5 sm:p-7 ${star ? 'lg:justify-center lg:p-10' : ''}`}>
+        <div className={`flex flex-1 flex-col p-5 sm:p-7 ${wide ? 'lg:justify-center lg:p-10' : ''}`}>
           <div className="mb-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.14em] text-ink-faint uppercase">
             <span className="text-accent">{code(index)}</span>
             {star && (
@@ -230,7 +260,7 @@ function ProjectCard({ project, index, lang, t, onOpen, onExpand }) {
           <h3 className={`font-semibold text-ink ${star ? 'text-2xl sm:text-[1.75rem] sm:leading-tight' : 'text-xl sm:text-2xl'}`}>{name}</h3>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-dim">{copy.tagline}</p>
 
-          <div className={`flex flex-wrap items-center gap-2 ${star ? 'pt-7' : 'mt-auto pt-6'}`}>
+          <div className={`flex flex-wrap items-center gap-2 ${wide ? 'pt-7' : 'mt-auto pt-6'}`}>
             <button
               type="button"
               onClick={(e) => onOpen(project, e.currentTarget)}
@@ -239,6 +269,8 @@ function ProjectCard({ project, index, lang, t, onOpen, onExpand }) {
               {t.openProject}
               <Icon name="arrowRight" size={13} />
             </button>
+            {project.demo && <DemoLink href={project.demo} t={t} />}
+            {project.book && <BookLink href={project.book} t={t} />}
             {project.video && <VideoLink id={project.video} t={t} />}
           </div>
         </div>
@@ -379,7 +411,7 @@ function ProjectModal({ project, index, lang, t, onClose, onView }) {
             </div>
           )}
 
-          {(project.repo || project.demo || project.video || project.software) && (
+          {(project.repo || project.demo || project.book || project.video || project.software) && (
             <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-6">
               <Links project={project} t={t} onNavigate={onClose} />
             </div>

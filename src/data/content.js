@@ -151,6 +151,7 @@ export const UI = {
     viewCode: 'Source',
     viewDemo: 'Live demo',
     watchVideo: 'Watch the video',
+    readBook: 'Read the thesis',
     toSoftware: 'Web dashboard',
     toHardware: 'Hardware node',
     close: 'Close',
@@ -285,6 +286,7 @@ export const UI = {
     viewCode: 'Código',
     viewDemo: 'Ver en vivo',
     watchVideo: 'Ver el video',
+    readBook: 'Leer la tesis',
     toSoftware: 'Tablero web',
     toHardware: 'Nodo de hardware',
     close: 'Cerrar',
@@ -539,8 +541,9 @@ export const LANGUAGES = [
 /**
  * Proyectos de hardware y embebidos, en el orden en que se muestran (define los códigos HW-0X).
  * Orden (25 sep 2026): primero lo más fuerte para una práctica de hardware y con mejor material visual, y al
- * final la tarjeta «Próximamente» de la tesis (el FIR sobre un PIC se quitó el 26 sep 2026). El control de carga
- * EVSE entró tercero el 19 oct 2026 (en proceso hasta el 27 nov, cuando la Rev 1.0 ya funcionaba).
+ * final la tesis a ancho completo (fue «Próximamente» hasta el 30 nov 2026; el FIR sobre un PIC se quitó el 26 sep
+ * 2026). El control de carga EVSE entró tercero el 19 oct 2026 (en proceso hasta el 27 nov, cuando la Rev 1.0 ya
+ * funcionaba).
  *
  * `media` = carrusel de la tarjeta y bitácora del modal, en orden: videos primero, luego fotos de la más
  *   llamativa a la menos. Archivos en public/media/projects/<id>/ (ver README y scripts/media.py):
@@ -554,6 +557,8 @@ export const LANGUAGES = [
  *   fachada dibujada). Sin specs ni modal, y no cuenta en HARDWARE_COUNT.
  * `wip: true` = proyecto en proceso: la tarjeta y el modal llevan la etiqueta «En proceso».
  * `video` = id de un video de YouTube: la tarjeta y el modal muestran «Ver el video» con el logo de YouTube.
+ * `book` = URL del documento del proyecto (PDF): la tarjeta y el modal muestran «Leer la tesis».
+ * `wide: true` = tarjeta a ancho completo como la insignia, pero sin su etiqueta (la tesis, que cierra la sección).
  * `specs[].v` en null = pendiente (se ve como hueco). `v` puede ser texto o { en, es }.
  * `software` = id del proyecto de SOFTWARE enlazado.
  */
@@ -1081,19 +1086,88 @@ export const HARDWARE = [
       ],
     },
   },
-  // Próximamente (26 sep 2026, pedido de Nicolás): la tesis de grado, a propósito con poco detalle para que quede a
-  // la intriga. Desde el 19 oct 2026 lleva un carrusel con los dos renders del concepto que mandó Nicolás y una
-  // línea corta. Sigue sin specs ni modal y no cuenta en HARDWARE_COUNT.
+  // La tesis de grado (30 nov 2026, pedido de Nicolás): deja de ser «Próximamente» y muestra el prototipo final.
+  // Datos del libro final (versión del 30 nov 2026, que vive en el repo privado de la tesis).
+  // Tesis en pareja con Juan Esteban Montagut Velásquez. El libro se sirve desde public/assets/thesis/ (copia con
+  // las imágenes recomprimidas a 180 ppp, 7,7 MB en vez de 12,4 MB) porque el repo es privado y su enlace da 404.
+  // Los medios: video del Tetris jugado desde el celular, el panel con la vista de Navidad (Figura 36 del libro),
+  // el panel apagado, los gabinetes por detrás con el logo de Lightlink y al final los dos renders del concepto.
+  // En el video sale «Juan» como jugador (es el coautor) y ninguna cara.
   {
     id: 'thesis',
-    soon: true,
-    name: { en: 'Graduation thesis', es: 'Tesis de grado' },
+    wide: true,
+    name: { en: 'Interactive IoT LED façade', es: 'Fachada LED interactiva IoT' },
+    year: '2026',
+    repo: null, // el repo de la tesis es privado: se agrega cuando sea público
+    demo: 'https://fachada-led.vercel.app',
+    book: '/assets/thesis/fachada-led-interactiva.pdf',
+    team: { en: 'With Juan Esteban Montagut Velásquez', es: 'Con Juan Esteban Montagut Velásquez' },
+    course: { en: 'Electronic Engineering · graduation thesis', es: 'Ingeniería Electrónica · proyecto de grado' },
     media: [
+      {
+        type: 'video',
+        src: 'tetris',
+        fit: 'contain',
+        caption: { en: 'Playing Tetris on the panel with a phone as the gamepad', es: 'Tetris en el panel, con el celular como control' },
+      },
+      {
+        type: 'image',
+        src: 'christmas',
+        fit: 'contain',
+        caption: {
+          en: 'The final prototype. Four cabinets make a 1 × 2 m panel of 168 × 336 LEDs, here with the Christmas animation',
+          es: 'El prototipo final. Cuatro gabinetes forman un panel de 1 × 2 m y 168 × 336 LED, aquí con la animación de Navidad',
+        },
+      },
+      { type: 'image', src: 'panel', fit: 'contain', caption: { en: 'The panel switched off, on its stand with wheels', es: 'El panel apagado, en su soporte con ruedas' } },
+      {
+        type: 'image',
+        src: 'cabinets',
+        fit: 'contain',
+        caption: { en: 'Lightlink P5.95 cabinets from the back', es: 'Gabinetes Lightlink P5,95 por detrás' },
+      },
       { type: 'image', src: 'facade', fit: 'contain', caption: { en: 'Concept render · Tetris on the façade', es: 'Render del concepto · Tetris en la fachada' } },
-      { type: 'image', src: 'modes', fit: 'contain', bg: 'light', caption: { en: 'Three modes · Tetris, Píxel Javeriano and Jave Momento', es: 'Tres modos · Tetris, Píxel Javeriano y Jave Momento' } },
+      {
+        type: 'image',
+        src: 'modes',
+        fit: 'contain',
+        bg: 'light',
+        caption: { en: 'Concept render of the three modes, later named Tetris, Píxel Colectivo and Momento Especial', es: 'Render del concepto con los tres módulos, que al final se llamaron Tetris, Píxel Colectivo y Momento Especial' },
+      },
     ],
-    en: { tagline: 'Tetris at building scale. An LED façade that anyone can control from their phone, in real time.' },
-    es: { tagline: 'Tetris a escala de edificio. Una fachada LED que cualquiera puede controlar desde su celular, en tiempo real.' },
+    specs: [
+      { k: 'Panel', v: { en: '4 Lightlink P5.95 cabinets · 1 × 2 m · 168 × 336 LEDs', es: '4 gabinetes Lightlink P5,95 · 1 × 2 m · 168 × 336 LED' } },
+      { k: { en: 'Controller', es: 'Controladora' }, v: { en: 'NovaStar V960 · HDMI in · 1,920 Hz refresh', es: 'NovaStar V960 · entrada HDMI · refresco de 1.920 Hz' } },
+      { k: { en: 'Server', es: 'Servidor' }, v: 'Node.js · Express · Socket.IO' },
+      { k: 'App', v: 'PWA · React · Vite · PixiJS v8 (WebGL)' },
+      { k: { en: 'Data', es: 'Datos' }, v: 'Firebase Auth (JWT) · Firestore · PostgreSQL' },
+      { k: { en: 'Latency', es: 'Latencia' }, v: { en: '83 ± 8 ms command to panel · p95 132.5 ms from a phone on 5G', es: '83 ± 8 ms del comando al panel · p95 de 132,5 ms desde un celular en 5G' } },
+      { k: { en: 'Tests', es: 'Pruebas' }, v: { en: '50 cases · 38 pass · 11 partly · 1 fails', es: '50 casos · 38 cumplen · 11 en parte · 1 no' } },
+    ],
+    en: {
+      tagline: 'Tetris at building scale. Anyone scans a QR code and plays on a 1 × 2 m LED panel from their phone, in real time. It is the working prototype for the 500 m² façade of the Engineering building.',
+      problem: 'The Engineering building at the Javeriana has a façade of about 500 m² that says nothing today. Turning it into something the community uses takes a system that many people can drive from their phones at once, with a delay short enough that a game still feels live.',
+      did: [
+        'Built the whole chain from the phone to the LEDs. A PWA in React, a Node.js server with Socket.IO, a kiosk browser that draws each view with PixiJS on WebGL and sends it over HDMI to a NovaStar V960 controller, and four Lightlink P5.95 cabinets.',
+        'Three modules run on the panel. A Tetris where the phone becomes the gamepad, Píxel Colectivo, a shared canvas for up to 24 people painting at once, and Momento Especial, animations that follow the university calendar.',
+        'Added Google sign-in through Firebase (JWT), admin and player roles, and a FIFO queue that hands out 5-minute turns and estimates the wait. Firestore keeps users and scores and PostgreSQL logs every command.',
+        'Set up the controller and the receiving cards in NovaLCT so each pixel of the kiosk lights exactly one LED, with text sized to be read from 3 to 8 m away.',
+        'Measured it on the final setup by reading the image on the cable between the controller and the cabinets. Without a network in between the chain takes 83 ± 8 ms from command to image, and from a phone on 5G with the server next to the kiosk the p95 was 132.5 ms, under the 150 ms target.',
+        'Wrote a 50-case test protocol with every criterion fixed before measuring. 38 cases pass, 11 pass in part and 1 fails, the end-to-end latency with the server in the cloud, because every move crosses from Bogotá to Virginia and back.',
+      ],
+    },
+    es: {
+      tagline: 'Tetris a escala de edificio. Cualquiera escanea un QR y juega desde su celular en un panel LED de 1 × 2 m, en tiempo real. Es el prototipo funcional para la fachada de 500 m² del edificio de Ingeniería.',
+      problem: 'El edificio de Ingeniería de la Javeriana tiene una fachada de unos 500 m² que hoy no comunica nada. Volverla un espacio de la comunidad exige un sistema que muchas personas manejen a la vez desde el celular, con un retraso tan corto que un juego se sienta en vivo.',
+      did: [
+        'Armamos toda la cadena, del celular a los LED. Una PWA en React, un servidor en Node.js con Socket.IO, un navegador en modo quiosco que dibuja cada vista con PixiJS sobre WebGL y la manda por HDMI a una controladora NovaStar V960, y cuatro gabinetes Lightlink P5,95.',
+        'En el panel corren tres módulos. Un Tetris en el que el celular se vuelve el control, el Píxel Colectivo, un lienzo que pintan hasta 24 personas a la vez, y Momento Especial, con animaciones que siguen el calendario de la universidad.',
+        'Sumamos el ingreso con Google por Firebase (JWT), los roles de administrador y jugador, y una cola FIFO que reparte turnos de 5 minutos y estima la espera. Firestore guarda usuarios y puntajes, y PostgreSQL registra cada comando.',
+        'Configuramos la controladora y las tarjetas receptoras en NovaLCT para que cada píxel del quiosco encienda un solo LED, con letras pensadas para leerse de 3 a 8 m.',
+        'Lo medimos sobre el montaje final, leyendo la imagen en el cable que va de la controladora a los gabinetes. Sin red de por medio el sistema tarda 83 ± 8 ms del comando a la imagen, y desde un celular en 5G con el servidor junto al quiosco el p95 fue de 132,5 ms, bajo los 150 ms exigidos.',
+        'Escribimos un protocolo de 50 casos, cada uno con su criterio fijado antes de medir. 38 cumplen, 11 cumplen en parte y 1 no cumple, la latencia de punta a punta con el servidor en la nube, porque cada jugada va de Bogotá a Virginia y vuelve.',
+      ],
+    },
   },
 ]
 
