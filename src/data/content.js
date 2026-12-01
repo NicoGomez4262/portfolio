@@ -152,6 +152,7 @@ export const UI = {
     viewDemo: 'Live demo',
     watchVideo: 'Watch the video',
     readBook: 'Read the thesis',
+    viewSlides: 'See the presentation',
     toSoftware: 'Web dashboard',
     toHardware: 'Hardware node',
     close: 'Close',
@@ -287,6 +288,7 @@ export const UI = {
     viewDemo: 'Ver en vivo',
     watchVideo: 'Ver el video',
     readBook: 'Leer la tesis',
+    viewSlides: 'Ver la presentación',
     toSoftware: 'Tablero web',
     toHardware: 'Nodo de hardware',
     close: 'Cerrar',
@@ -558,6 +560,7 @@ export const LANGUAGES = [
  * `wip: true` = proyecto en proceso: la tarjeta y el modal llevan la etiqueta «En proceso».
  * `video` = id de un video de YouTube: la tarjeta y el modal muestran «Ver el video» con el logo de YouTube.
  * `book` = URL del documento del proyecto (PDF): la tarjeta y el modal muestran «Leer la tesis».
+ * `slides` = URL de la presentación (Canva, solo lectura): la tarjeta y el modal muestran «Ver la presentación».
  * `wide: true` = tarjeta a ancho completo como la insignia, pero sin su etiqueta (la tesis, que cierra la sección).
  * `specs[].v` en null = pendiente (se ve como hueco). `v` puede ser texto o { en, es }.
  * `software` = id del proyecto de SOFTWARE enlazado.
@@ -1091,7 +1094,8 @@ export const HARDWARE = [
   // Tesis en pareja con Juan Esteban Montagut Velásquez. El libro se sirve desde public/assets/thesis/ (copia con
   // las imágenes recomprimidas a 180 ppp, 7,7 MB en vez de 12,4 MB) porque el repo es privado y su enlace da 404.
   // Los medios: video del Tetris jugado desde el celular, el panel con la vista de Navidad (Figura 36 del libro),
-  // el panel apagado, los gabinetes por detrás con el logo de Lightlink y al final los dos renders del concepto.
+  // el panel apagado, la vista del Tetris en el quiosco (captura del repo, 3 nov 2026) y al final los dos renders del
+  // concepto. La foto de los gabinetes por detrás se quitó el 30 nov por pedido de Nicolás. `slides` = la expo en Canva.
   // En el video sale «Juan» como jugador (es el coautor) y ninguna cara.
   {
     id: 'thesis',
@@ -1101,6 +1105,7 @@ export const HARDWARE = [
     repo: null, // el repo de la tesis es privado: se agrega cuando sea público
     demo: 'https://fachada-led.vercel.app',
     book: '/assets/thesis/fachada-led-interactiva.pdf',
+    slides: 'https://canva.link/8uj9hnlndxta6ix', // la presentación de la sustentación en Canva, solo lectura
     team: { en: 'With Juan Esteban Montagut Velásquez', es: 'Con Juan Esteban Montagut Velásquez' },
     course: { en: 'Electronic Engineering · graduation thesis', es: 'Ingeniería Electrónica · proyecto de grado' },
     media: [
@@ -1122,9 +1127,9 @@ export const HARDWARE = [
       { type: 'image', src: 'panel', fit: 'contain', caption: { en: 'The panel switched off, on its stand with wheels', es: 'El panel apagado, en su soporte con ruedas' } },
       {
         type: 'image',
-        src: 'cabinets',
+        src: 'kiosk',
         fit: 'contain',
-        caption: { en: 'Lightlink P5.95 cabinets from the back', es: 'Gabinetes Lightlink P5,95 por detrás' },
+        caption: { en: 'The Tetris view the kiosk sends to the panel, one pixel per LED', es: 'La vista del Tetris que el quiosco le manda al panel, un píxel por LED' },
       },
       { type: 'image', src: 'facade', fit: 'contain', caption: { en: 'Concept render · Tetris on the façade', es: 'Render del concepto · Tetris en la fachada' } },
       {

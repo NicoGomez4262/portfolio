@@ -7,9 +7,9 @@ lo dice explícitamente en vez de generar un prompt nuevo.
 
 **Última actualización:** 30 nov 2026. La tesis (HW-10) dejó de ser «Próximamente». Ahora es una tarjeta completa a
 ancho completo (`wide: true`) con el video del Tetris jugado desde el celular, dos fotos del prototipo final, los
-gabinetes por detrás y los dos renders del concepto, más modal con specs y «Qué construimos» (con Juan Esteban
+vista del Tetris en el quiosco y los dos renders del concepto, más modal con specs y «Qué construimos» (con Juan Esteban
 Montagut Velásquez), el botón «Ver en vivo» (fachada-led.vercel.app) y «Leer la tesis», que abre el libro final en PDF
-servido desde public/assets/thesis/ (recomprimido a 7,7 MB). El repo de la tesis sigue privado, así que no lleva
+servido desde public/assets/thesis/ (recomprimido a 7,7 MB), y «Ver la presentación» (la expo en Canva). El repo de la tesis sigue privado, así que no lleva
 botón de código: cuando sea público, se agrega `repo`. Las tarjetas ahora muestran también «Ver en vivo» cuando el
 proyecto tiene `demo` (PROTEO y la tesis).
 

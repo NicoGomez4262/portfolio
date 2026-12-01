@@ -67,7 +67,7 @@ Constantes de `content.js`:
 | `UI` | Textos de interfaz, `en` y `es` (incluye el mensaje prellenado de WhatsApp) |
 | `ABOUT` | Perfil y áreas de enfoque |
 | `EXPERIENCE` | Experiencia; `kind: 'academic' \| 'professional'` la separa en dos bloques |
-| `HARDWARE` | Proyectos de hardware en orden (define HW-0X): medios del carrusel con sus pies de foto, specs, "qué hice", materia y equipo. `soon: true` = tarjeta «Próximamente» (hoy ninguna) · `wip: true` = etiqueta «En proceso» · `wide: true` = ancho completo (la tesis) · `book` = PDF del proyecto («Leer la tesis») |
+| `HARDWARE` | Proyectos de hardware en orden (define HW-0X): medios del carrusel con sus pies de foto, specs, "qué hice", materia y equipo. `soon: true` = tarjeta «Próximamente» (hoy ninguna) · `wip: true` = etiqueta «En proceso» · `wide: true` = ancho completo (la tesis) · `book` = PDF del proyecto («Leer la tesis») · `slides` = presentación en Canva («Ver la presentación») |
 | `SOFTWARE` | Bloque de software, «Software, too» / «También software» (`name` es texto o { en, es }; `hardware` enlaza con su tarjeta de hardware) |
 | `LAB` | 9 fotos del laboratorio con su pie de foto |
 | `EDUCATION`, `LANGUAGES` | Lo que dice su nombre |
@@ -201,7 +201,7 @@ public/
     │   ├── volley-pong/   gameplay.mp4 · board · scope · rtl · schematic
     │   ├── correlacium/   cad.mp4 · print.mp4 · wand · electronics · sensor · plot
     │   ├── dreamsnake/    video (rehecho desde YouTube, horizontal y con audio) · prototype
-    │   └── thesis/        tetris.mp4 · christmas · panel · cabinets · facade · modes (renders del concepto)
+    │   └── thesis/        tetris.mp4 · christmas · panel · kiosk · facade · modes (renders del concepto)
     ├── software/<id>/screen      ← captura opcional (proteo-web, voltio-residencial, face-anonymizer, video-dj, psicosentir)
     └── lab/01 … 09               ← galería «On the bench»: aparece sola con 3 o más fotos
 ```

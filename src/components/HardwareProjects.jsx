@@ -95,12 +95,30 @@ function DemoLink({ href, t }) {
   )
 }
 
+/** Enlace a la presentación del proyecto (`project.slides`, Canva en solo lectura), que abre en otra pestaña. */
+function SlidesLink({ href, t }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${t.viewSlides} (${t.newTab})`}
+      className="inline-flex h-11 items-center gap-2.5 rounded-full border border-line px-4 font-mono text-[12px] tracking-wide text-ink transition hover:border-accent/60 hover:text-accent"
+    >
+      <Icon name="layers" size={14} className="text-accent" />
+      {t.viewSlides}
+      <Icon name="arrowUpRight" size={13} />
+    </a>
+  )
+}
+
 function Links({ project, t, onNavigate }) {
   const base = 'inline-flex h-11 items-center gap-2 rounded-full border px-4 font-mono text-[12px] tracking-wide transition'
   return (
     <>
       {project.demo && <DemoLink href={project.demo} t={t} />}
       {project.book && <BookLink href={project.book} t={t} />}
+      {project.slides && <SlidesLink href={project.slides} t={t} />}
       {project.video && <VideoLink id={project.video} t={t} />}
       {project.repo && (
         <a href={project.repo} target="_blank" rel="noopener noreferrer" className={`${base} border-line text-ink-dim hover:border-accent/50 hover:text-accent`}>
@@ -271,6 +289,7 @@ function ProjectCard({ project, index, lang, t, onOpen, onExpand }) {
             </button>
             {project.demo && <DemoLink href={project.demo} t={t} />}
             {project.book && <BookLink href={project.book} t={t} />}
+            {project.slides && <SlidesLink href={project.slides} t={t} />}
             {project.video && <VideoLink id={project.video} t={t} />}
           </div>
         </div>
@@ -411,7 +430,7 @@ function ProjectModal({ project, index, lang, t, onClose, onView }) {
             </div>
           )}
 
-          {(project.repo || project.demo || project.book || project.video || project.software) && (
+          {(project.repo || project.demo || project.book || project.slides || project.video || project.software) && (
             <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-6">
               <Links project={project} t={t} onNavigate={onClose} />
             </div>

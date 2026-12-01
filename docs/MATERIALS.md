@@ -27,7 +27,8 @@ incoming/
 > El 27 nov 2026 entraron las 4 fotos del EVSE que Nicolás mandó por el chat (placa, banco con red, app y sistema
 > completo) y el video de YouTube (911OGRqqaCk). La materia es «Hardware en IoT» y el proyecto es individual.
 > El 30 nov 2026 entraron el video y las dos fotos del panel de la tesis que Nicolás mandó por el chat (copias en
-> `incoming/projects/thesis/`), la foto de los gabinetes por detrás y el libro final, ambos sacados del repo de la tesis.
+> `incoming/projects/thesis/`), la captura del Tetris en el quiosco y el libro final, ambos del repo de la tesis. La foto de los
+> gabinetes por detrás se quitó a pedido de Nicolás. La presentación es un enlace de Canva de solo lectura.
 
 **Reglas de entrega**
 
@@ -65,7 +66,8 @@ Para reemplazar una: expórtala de nuevo desde Canva y suéltala en `incoming/cv
 Los 10 proyectos tienen medios en su carrusel. El control de carga EVSE (HW-03) muestra desde el 27 nov 2026 las
 fotos de la placa funcionando, el render 3D, el layout y el video del esquemático, con el video de YouTube enlazado.
 Desde el 30 nov 2026 la tesis (HW-10) es una tarjeta completa con el video del Tetris en el panel, dos fotos del
-prototipo final, los gabinetes por detrás y los renders del concepto, más la app en vivo y el libro en PDF.
+prototipo final, la vista del Tetris en el quiosco y los renders del concepto, más la app en vivo, el libro en PDF y la
+presentación de la sustentación en Canva.
 
 ### 2.1 PROTEO (HW-01, insignia) — `projects/proteo/` — P0
 
